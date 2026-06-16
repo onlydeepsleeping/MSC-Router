@@ -1,0 +1,174 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="MSC_Router_UI.SettingsWindow"
+        x:DataType="mscRouterUi:SettingsWindow"
+        xmlns:mscRouterUi="clr-namespace:MSC_Router_UI"
+        Title="MSC Router Configuration"
+        Width="480"
+        Height="600"
+        CanResize="True"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent"
+        TransparencyLevelHint="Mica"
+        KeyDown="Window_KeyDown"
+        Loaded = "Window_Loaded"> <!-- Adds option to apply settings with keypress, set "Enter" to trigger "Apply" exclusively -->
+
+    <Grid Margin="12" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*,Auto">
+
+        <!-- Title -->
+        <Label Grid.Row="0"
+               Content="MSC Router Configuration"
+               HorizontalAlignment="Center"
+               FontSize="20"
+               FontWeight="Bold"
+               Margin="0,5,0,0"/>
+
+        <!-- NETWORK CONFIG SECTION -->
+        <TextBlock Grid.Row="1"
+                   Text="Network configuration"
+                   FontWeight="Bold"
+                   Margin="0,18,0,8"/>
+
+        <!-- Configure input and output ports -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*">
+            <Label Grid.Column="0"
+                   Content="MSC in port"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Center"
+                   Margin="0,0,2,5"/>
+
+            <TextBox Name="MscInPort"
+                     Grid.Column="1"
+                     Text="6004"
+                     Margin="2,0,0,5"/>
+
+            <Label Grid.Column="2"
+                   Content="MSC out port"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Center"
+                   Margin="4,0,2,5"/>
+
+            <TextBox Name="MscOutPort"
+                     Grid.Column="3"
+                     Text="6005"
+                     Margin="2,0,0,5"/>
+        </Grid>
+        
+        <Grid Grid.Row="3" ColumnDefinitions="*,*,*,*">
+            <Label Grid.Column="2"
+                   Content="MSC out IP"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Center"
+                   Margin="4,0,2,5"/>
+
+            <ComboBox Name="NicSelector"
+                      Grid.Column="3"
+                      ItemsSource="{Binding Adapters}"
+                      SelectedItem="{Binding SelectedAdapter}"
+                      DisplayMemberBinding="{Binding DisplayName}"
+                      Margin="2,0,0,5">
+            </ComboBox>
+        </Grid>
+        
+        <!-- FILTER SECTION -->
+        <TextBlock Grid.Row="4"
+                   Text="Filter incoming messages"
+                   FontWeight="Bold"
+                   Margin="0,18,0,8"/>
+
+        <!-- Filter row -->
+        <Grid Grid.Row="5" ColumnDefinitions="*,*,*,*">
+            <CheckBox Name="FilterGoOnly"
+                      Grid.Column="0"
+                      Grid.ColumnSpan="2"
+                      Content="Only listen to trigger 'GO'"
+                      IsChecked="True"
+                      Margin="0,0,2,5"/>
+
+            <CheckBox Name="FilterNumber"
+                      Grid.Column="2"
+                      Content="Ignore cues"
+                      IsChecked="False"
+                      Margin="4,0,2,5"/>
+
+            <TextBox Name="FilterValue"
+                     Grid.Column="3"
+                     Text="1000"
+                     Margin="2,0,0,5"/>
+        </Grid>
+        
+        <Grid Grid.Row="6" ColumnDefinitions="*,*,*,*">
+            <CheckBox Name="FilterPage"
+                      Grid.Column="0"
+                      Content="Filter Page"
+                      IsChecked="True"
+                      Margin="0,0,2,5"/>
+
+            <TextBox Name="FilterPageValue"
+                     Grid.Column="1"
+                     Text="1"
+                     Margin="2,0,0,5"/>
+            
+            <CheckBox Name="FilterExec"
+                      Grid.Column="2"
+                      Content="Filter Exec"
+                      IsChecked="True"
+                      Margin="4,0,2,5"/>
+
+            <TextBox Name="FilterExecValue"
+                     Grid.Column="3"
+                     Text="1"
+                     Margin="2,0,0,5"/>
+        </Grid>
+        
+        <!-- MSC SEND CONFIG -->
+        <TextBlock Grid.Row="7"
+                   Text="Configure relay of MSC messages"
+                   FontWeight="Bold"
+                   Margin="0,18,0,8"/>
+        
+        <!-- MSC send options -->
+        <Grid Grid.Row="8" ColumnDefinitions="*,*">
+            <CheckBox Name="MscSendEnable"
+                      Grid.Column="0"
+                      Content="Send MSC messages"
+                      IsChecked="False"
+                      Margin="0,0,0,5"/>
+        </Grid>
+
+        <!-- UI OPTIONS -->
+        <TextBlock Grid.Row="9"
+                   Text="Configure UI options"
+                   FontWeight="Bold"
+                   Margin="0,18,0,8"/>
+        
+        <!-- Enable detailed logging -->
+        <Grid Grid.Row="10" ColumnDefinitions="*,*">
+            <CheckBox Name="DetailedLog"
+                      Grid.Column="0"
+                      Content="Enable detailed logging"
+                      IsChecked="False"
+                      Margin="0,0,0,5"/>
+        </Grid>
+
+        <!-- Save button -->
+        <Grid Grid.Row="12" ColumnDefinitions="Auto,*,Auto">
+            <Label Grid.Column="0"
+                   Content="MSC Router v2.1.1 - Florian Granzow (2026)"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Center"
+                   FontSize="12"
+                   Margin="0,0,2,5"/>
+            
+            <Button Name="ApplyButton"
+                    Grid.Column="2"
+                    Content="Apply Settings"
+                    HorizontalAlignment="Right"
+                    Margin="2,0,0,5"
+                    Click="ApplySettingsButton_Click"/>
+        </Grid>
+    </Grid>
+</Window>

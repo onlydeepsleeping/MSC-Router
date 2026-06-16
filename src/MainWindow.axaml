@@ -1,0 +1,136 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="MSC_Router_UI.MainWindow"
+        Title="MSC Router"
+        Width="480"
+        Height="600"
+        CanResize="True"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent"
+        TransparencyLevelHint="Mica"> <!-- Background="#182132" -->
+
+    <Grid Margin="12" RowDefinitions="Auto,Auto,*,Auto,Auto">
+
+        <!-- Title -->
+        <Label Grid.Row="0"
+               Content="MSC Router"
+               HorizontalAlignment="Center"
+               FontSize="26"
+               FontWeight="Bold"
+               Margin="0,5,0,0"/>
+
+        <!-- Subtitle -->
+        <TextBlock Grid.Row="1"
+                   HorizontalAlignment="Center"
+                   FontSize="14"
+                   Margin="0,6,0,8"
+                   TextWrapping="Wrap"
+                   FontFamily="Segoe UI"
+                   Text="Listening for grandMA2 MIDI Show Control messages over UDP"/>
+
+        <!-- Console output -->
+        <TextBox Grid.Row="2"
+                 Name="ConsoleOutput"
+                 FontFamily="Courier New"
+                 FontSize="12"
+                 HorizontalContentAlignment="Stretch"
+                 VerticalAlignment="Stretch"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 TextWrapping="Wrap"
+                 AcceptsReturn="True"
+                 Focusable="False"
+                 IsReadOnly="True"/>
+            
+        <!-- Menu buttons -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,*,*" HorizontalAlignment="Center">
+            <Button Name="SaveConsole"
+                    Grid.Column="0"
+                    Content="Save Console"
+                    Margin="4,5,4,5"
+                    Click="SaveConsole_Click"/>
+            
+            <Button Name="SaveTimes"
+                    Grid.Column="1"
+                    Content="Save Times"
+                    Margin="4,5,4,5"
+                    IsEnabled="False"
+                    Click="SaveTimes_Click"/> <!-- TODO: not implemented yet -->
+
+            <Button Name="SettingsButton"
+                    Grid.Column="2"
+                    Content="Open Settings"
+                    Margin="4,5,4,5"
+                    Click="SettingsButton_Click"/>
+        </Grid>
+
+        <!-- Clocks -->
+        <Grid Grid.Row="4" Margin="0,0,0,0" ColumnDefinitions="*,16,*">
+            <!-- Clock A -->
+            <Border Grid.Column="0"
+                    CornerRadius="8"
+                    BorderThickness="1"
+                    BorderBrush="{DynamicResource SystemAccentColor}"
+                    Padding="12,10">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Name="LabelA"
+                               Text="CURRENT CUE"
+                               FontSize="10"
+                               FontWeight="SemiBold"
+                               LetterSpacing="2"
+                               HorizontalAlignment="Center"
+                               Opacity="0.6"
+                               Margin="0,0,0,4"/>
+
+                    <TextBlock Name="ClockA"
+                               Text="--:--:--"
+                               FontFamily="Consolas"
+                               FontSize="32"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Name="CueA"
+                               Text=""
+                               FontSize="11"
+                               HorizontalAlignment="Center"
+                               Opacity="0.5"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Clock B -->
+            <Border Grid.Column="2"
+                    CornerRadius="8"
+                    BorderThickness="1"
+                    BorderBrush="{DynamicResource SystemAccentColor}"
+                    Padding="12,10">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Name="LabelB"
+                               Text="PREVIOUS CUE"
+                               FontSize="10"
+                               FontWeight="SemiBold"
+                               LetterSpacing="2"
+                               HorizontalAlignment="Center"
+                               Opacity="0.6"
+                               Margin="0,0,0,4"/>
+
+                    <TextBlock Name="ClockB"
+                               Text="--:--:--"
+                               FontFamily="Consolas"
+                               FontSize="32"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Name="CueB"
+                               Text=""
+                               FontSize="11"
+                               HorizontalAlignment="Center"
+                               Opacity="0.5"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
