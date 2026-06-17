@@ -4,7 +4,8 @@ Click [here](#features) for the english version.
 ### Funktionsweise:
 Dieses Projekt hat das Ziel Cue-Trigger von grandMA2-Lichtstellputen die als MSC-Nachrichten verschickt werden zu loggen, filtern und an andere Geräte oder Programme (wie Moving Light Assistant) weiterzuleiten.
 Dafür gibt es im primären Fenster des Programms ein Log-Fenster in dem die erhaltenen MSC-Nachrichten von Cues erscheinen, sowie Stoppuhren, welche starten sobald der erste Cue gefahren wurde. Diese zeigen die vergangene Zeit des aktuellen und letzten Cues an.
-(_Bild einfügen?_)
+
+![Main window and settings](screenshots/msc_router.png)
 
 In den Einstellungen lassen sich die Ports festlegen, welche zum Senden und Empfangen verwendet werden. Des Weiteren gibt es diverse Filter für eingehende Nachrichten und die Möglichkeit sie an einen vom Nutzer gewählten Netzwerkadapter weiterzuleiten. Diese Einstellung ist standardmäßig deaktiviert und es wird automatisch der Loopback-Adapter präferiert.
 
@@ -26,6 +27,8 @@ Dieses Projekt ist unter der GNU General Public License v3.0 lizensiert. Siehe [
 ### Features:
 This project aims to receive cue trigger from grandMA2 lighting consoles and log, filter and forward them to other devices or programs (like moving light assistant).
 In the main window is a logging window to view the incoming MSC messages and two timer. They show the past time of the current and last cue.
+
+![Main window and settings](screenshots/msc_router.png)
 
 It is possible to define the used ports for sending and receiving in the settings window. There are also multiple options to filter incoming messages and the option to forward them to a user defined network adapter. This setting is disabled by default and the loopback adapter is preselected.
 
